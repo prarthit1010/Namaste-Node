@@ -7,10 +7,20 @@ const app = express();
 //     res.send("Universal Route");
 // });
 
-app.get("/test",(req,res)=>{
-    res.send("hellow from the get");
+
+// reading the query parameter in routes
+app.get("/user",(req,res)=>{
+    console.log(req.query);
+    
+    res.send({firstname : "Prarthit", lastname : "Patel"});
 });
 
+//reading the dynemic routes
+app.get("/user/:userid/:password",(req,res)=>{
+    console.log(req.params);
+    
+    res.send({firstname : "Prarthit", lastname : "Patel"});
+});
 
 app.post("/test",(req,res)=>{
     res.send("hellow from the post");
