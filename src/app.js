@@ -8,6 +8,32 @@ const app = express();
 // });
 
 
+app.use("/user",
+    (req,res,next)=>{
+    console.log("hello from the router handler 1");
+    
+ // res.send("hello from the router handler 1");
+  next();
+},
+(req,res,next)=>{
+    console.log("hello from the router handler 2");
+    
+   // res.send("hello from the router handler 2");
+   next();
+},
+(req,res,next)=>{
+    console.log("hello from the router handler 3");
+    
+    //res.send("hello from the router handler 3");
+    next();
+},
+(req,res,next)=>{
+    console.log("hello from the router handler 4");
+    
+   res.send("hello from the router handler 4");
+    
+});
+
 // reading the query parameter in routes
 app.get("/user",(req,res)=>{
     console.log(req.query);
@@ -19,7 +45,7 @@ app.get("/user",(req,res)=>{
 app.get("/user/:userid/:password",(req,res)=>{
     console.log(req.params);
     
-    res.send({firstname : "Prarthit", lastname : "Patel"});
+    res.send({firstname : "Prarthitt", lastname : "Patel"});
 });
 
 app.post("/test",(req,res)=>{
