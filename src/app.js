@@ -2,58 +2,34 @@ const express = require("express");
 
 const app = express();
 
+app.use("/admin",(req,res,next)=>{
 
-// app.use("/",(req,res)=>{
-//     res.send("Universal Route");
-// });
+    console.log("before isAdminValid Check");
 
+    const token = "xyz";
 
-app.use("/user",
-    (req,res,next)=>{
-    console.log("hello from the router handler 1");
-    
- // res.send("hello from the router handler 1");
-  next();
-},
-(req,res,next)=>{
-    console.log("hello from the router handler 2");
-    
-   // res.send("hello from the router handler 2");
-   next();
-},
-(req,res,next)=>{
-    console.log("hello from the router handler 3");
-    
-    //res.send("hello from the router handler 3");
-    next();
-},
-(req,res,next)=>{
-    console.log("hello from the router handler 4");
-    
-   res.send("hello from the router handler 4");
-    
+    const isAdminValid = "xyz" == token;
+
+    if(!isAdminValid){
+        res.status(401).send("unauthorized User")
+    }else{
+        next();
+    }
+
 });
 
-// reading the query parameter in routes
-app.get("/user",(req,res)=>{
-    console.log(req.query);
-    
-    res.send({firstname : "Prarthit", lastname : "Patel"});
+app.get("/admin/getUserData",(req,res,next) => {
+
+    console.log("After isadminValid Check");
+    res.send("Here is your data")
+
 });
 
-//reading the dynemic routes
-app.get("/user/:userid/:password",(req,res)=>{
-    console.log(req.params);
-    
-    res.send({firstname : "Prarthitt", lastname : "Patel"});
-});
+app.get("/admin/deleteUserData",(req,res) => {
 
-app.post("/test",(req,res)=>{
-    res.send("hellow from the post");
-});
+    console.log("hellow from the admin router");
+    res.send("Your data is deleted")
 
-app.delete("/test",(req,res)=>{
-    res.send("hellow from the delete");
 });
 
 
